@@ -12,6 +12,9 @@ export default function Index() {
           name="description"
           content="Pulse-coupled oscillators after Mirollo and Strogatz, 1990. Fireflies learn to agree."
         />
+        {/* Explicit icon link: the dev server serves no favicon markup at all,
+            and the fresh URL sidesteps the browser's per-origin favicon cache. */}
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Fireflies learn to agree" />
         <meta
