@@ -1,8 +1,8 @@
 # Firefly Synchronisation
 
 Fireflies learn to agree. This app simulates pulse-coupled oscillators, after
-Mirollo and Strogatz, *Synchronization of pulse-coupled biological
-oscillators*, 1990.
+Mirollo and Strogatz, [*Synchronization of pulse-coupled biological
+oscillators*](https://doi.org/10.1137/0150098), 1990.
 
 Each firefly runs its own clock. When it sees a neighbour flash, it pushes its
 own clock a little further along. That local rule is enough to pull the whole
@@ -27,15 +27,6 @@ The app deploys to [EAS Hosting](https://docs.expo.dev/eas/hosting/introduction/
 bun run export:web
 eas deploy
 ```
-
-## Project layout
-
-- `app/` - Expo Router routes
-- `components/firefly-lab.tsx` - the simulation screen (DOM component); an
-  instrument rail on wide screens, a field-plus-sheet layout on phones
-- `components/nocturne.css` - design tokens and styles
-- `lib/firefly-engine.ts` - the oscillator simulation engine
-- `legacy-static/` - the previous static-site implementation
 
 ## Contributing
 
