@@ -108,8 +108,9 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
         count: defaultCount,
         coupling: 0.16,
         radius: 150,
-        spread: 0.08,
-        movement: false,
+        /* zero spread: identical clocks, so the swarm can reach full agreement */
+        spread: 0,
+        movement: true,
       }
     );
     engineRef.current = engine;
@@ -202,7 +203,7 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
         <div className="control-head">
           <span className="control-name">Spread of natural rhythms</span>
           <span ref={spreadV} className="control-value">
-            8%
+            0%
           </span>
         </div>
         <input
@@ -211,7 +212,7 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
           min={0}
           max={40}
           step={1}
-          defaultValue={8}
+          defaultValue={0}
           aria-label="Spread of natural rhythms"
           onInput={(e) => {
             const v = +(e.target as HTMLInputElement).value;
@@ -226,17 +227,17 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
   const swarmSeg = (
     <div className="seg">
       <label className={'seg-opt' + (isMobile ? ' seg-opt-lg' : '')}>
-        <input
-          ref={mvStill}
-          type="radio"
-          name="movement"
-          defaultChecked
-          onChange={() => set({ movement: false })}
-        />
+        <input ref={mvStill} type="radio" name="movement" onChange={() => set({ movement: false })} />
         Still
       </label>
       <label className={'seg-opt' + (isMobile ? ' seg-opt-lg' : '')}>
-        <input ref={mvDrift} type="radio" name="movement" onChange={() => set({ movement: true })} />
+        <input
+          ref={mvDrift}
+          type="radio"
+          name="movement"
+          defaultChecked
+          onChange={() => set({ movement: true })}
+        />
         Drifting
       </label>
     </div>
@@ -244,15 +245,24 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
 
   const presetSeg = (
     <div className={'seg' + (isMobile ? ' seg-full' : '')} style={isMobile ? undefined : { alignSelf: 'flex-start' }}>
-      <label className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}>
+      <label
+        className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}
+        title="Tiny nudges, short sight, and wildly different natural rhythms. The swarm never settles."
+      >
         <input type="radio" name="preset" onChange={() => applyPreset('chaos')} />
         Chaos
       </label>
-      <label className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}>
+      <label
+        className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}
+        title="Strong nudges and long sight. One flash sweeps the whole field, and sync arrives fast."
+      >
         <input type="radio" name="preset" onChange={() => applyPreset('cascade')} />
         Cascade
       </label>
-      <label className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}>
+      <label
+        className={'seg-opt' + (isMobile ? ' seg-opt-center' : '')}
+        title="Strong nudges but short sight. Neighbourhoods sync into separate pockets, each with its own beat."
+      >
         <input type="radio" name="preset" onChange={() => applyPreset('islands')} />
         Islands
       </label>
@@ -263,9 +273,14 @@ export default function FireflyLab({ glow = '#b5abfc', trails = true, defaultCou
     <>
       <div className="attribution">
         After Mirollo &amp; Strogatz,{' '}
-        <em>Synchronization of pulse-coupled biological oscillators</em>, 1990.
+        <a href="https://doi.org/10.1137/0150098" target="_blank" rel="noopener noreferrer">
+          <em>Synchronization of pulse-coupled biological oscillators</em>
+        </a>
+        , 1990.
       </div>
-      <a href="https://github.com/kadikraman/Fireflies">Source on GitHub ↗</a>
+      <a href="https://github.com/kadikraman/fireflies" target="_blank" rel="noopener noreferrer">
+        Source on GitHub ↗
+      </a>
     </>
   );
 
