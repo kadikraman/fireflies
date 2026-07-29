@@ -87,6 +87,8 @@
     }
 
     function resizeCanvas() {
+        var oldWidth = width;
+        var oldHeight = height;
         width = canvas.clientWidth;
         height = canvas.clientHeight;
         var dpr = window.devicePixelRatio || 1;
@@ -94,10 +96,16 @@
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        /* Keep existing fireflies (and their sync progress); just nudge strays back in */
+        /*
+         * Keep existing fireflies (and their sync progress) but scale their
+         * positions with the canvas, so shrinking and growing the window are
+         * symmetric instead of piling everyone up at the nearest edge.
+         */
+        var scaleX = oldWidth > 0 ? width / oldWidth : 1;
+        var scaleY = oldHeight > 0 ? height / oldHeight : 1;
         fireflies.forEach(function (firefly) {
-            firefly.x = Math.min(Math.max(firefly.x, EDGE_PADDING), width - EDGE_PADDING);
-            firefly.y = Math.min(Math.max(firefly.y, EDGE_PADDING), height - EDGE_PADDING);
+            firefly.x = Math.min(Math.max(firefly.x * scaleX, EDGE_PADDING), width - EDGE_PADDING);
+            firefly.y = Math.min(Math.max(firefly.y * scaleY, EDGE_PADDING), height - EDGE_PADDING);
         });
     }
 

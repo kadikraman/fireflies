@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Firefly Synchronisation",
+    "slug": "fireflies",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "scheme": "fireflies",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b0c14",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b0c14",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b376109d-6285-4cc8-a6ec-2396b33f0928"
+      }
+    },
+    "owner": "expokadi"
+  }
+}
