@@ -1,9 +1,236 @@
-.firefly{
-    fill: gray;
-    opacity: 0.5;
+/* Firefly Synchronisation - dark theme adapted from the Start Bootstrap Grayscale theme */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.blink{
-    fill: yellow;
-    opacity: 0.5;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    color: #fff;
+    background-color: #000;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 35px;
+    text-transform: uppercase;
+    font-family: 'Architects Daughter', cursive, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+p {
+    margin: 0 0 25px;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+a {
+    color: yellowgreen;
+    text-decoration: none;
+    transition: color .2s ease-in-out;
+}
+
+a:hover,
+a:focus {
+    color: #ffff00;
+}
+
+/* --- Navigation --------------------------------------------------------- */
+
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 20px 24px;
+    text-transform: uppercase;
+    font-family: 'Architects Daughter', cursive, Helvetica, Arial, sans-serif;
+    letter-spacing: 1px;
+    background: transparent;
+    transition: background .5s ease-in-out, padding .5s ease-in-out;
+}
+
+#navbar.scrolled {
+    padding: 8px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+    background: #000;
+}
+
+#navbar a {
+    color: #fff;
+}
+
+#navbar a:hover,
+#navbar a:focus {
+    color: rgba(255, 255, 255, .8);
+}
+
+#navbar .brand {
+    font-weight: 700;
+}
+
+#navbar .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+/* --- Intro / simulation -------------------------------------------------- */
+
+.intro {
+    position: relative;
+    height: 100vh;
+    min-height: 400px;
+    background-color: #000;
+}
+
+#fireflies {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.settings-overlay {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: min(400px, calc(100vw - 40px));
+    text-align: center;
+}
+
+.settings-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    padding: 8px;
+    color: #fff;
+    background: transparent;
+    text-transform: uppercase;
+    font-family: 'Architects Daughter', cursive, Helvetica, Arial, sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color .2s ease-in-out;
+}
+
+.settings-button:hover,
+.settings-button:focus {
+    color: #ffff00;
+}
+
+.gear-icon {
+    width: 56px;
+    height: 56px;
+}
+
+#settings {
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .7);
+    text-align: left;
+}
+
+#settings label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 16px;
+}
+
+#settings label:first-child {
+    margin-top: 0;
+}
+
+#settings input[type='range'] {
+    width: 100%;
+    accent-color: yellowgreen;
+}
+
+#settings .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    cursor: pointer;
+}
+
+.reload-button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    background-color: gray;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color .2s ease-in-out;
+}
+
+.reload-button:hover,
+.reload-button:focus {
+    color: #ffff00;
+}
+
+/* --- Content sections ---------------------------------------------------- */
+
+.content-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 24px 0;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .content-section {
+        padding-top: 200px;
+    }
+
+    p {
+        margin: 0 0 35px;
+        font-size: 20px;
+        line-height: 1.6;
+    }
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+footer {
+    padding: 50px 24px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    text-align: center;
+}
+
+::selection {
+    text-shadow: none;
+    background: rgba(255, 255, 255, .2);
 }

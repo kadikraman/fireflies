@@ -2,170 +2,103 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Simple Firefly synchronization simulation.">
     <meta name="author" content="Kadi Kraman">
 
     <title>Firefly Synchronization fun</title>
 
-    <!-- Bootstrap Core CSS -->
-    <link href="bower_components/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
 
-    <!-- Custom CSS -->
-    <link href="css/grayscale.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Custom Fonts -->
-    <link href="bower_components/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href='http://fonts.googleapis.com/css?family=Architects+Daughter' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Lato:300' rel='stylesheet' type='text/css'>
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top" onresize="load()">
+<body>
 
 <!-- Navigation -->
-<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-                <i class="fa fa-bars"></i>
-            </button>
-            <a class="navbar-brand page-scroll" href="#page-top">
-                Firefly Synchronisation
-            </a>
-        </div>
-
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
-            <ul class="nav navbar-nav">
-                <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
-                <li class="hidden">
-                    <a href="#page-top"></a>
-                </li>
-                <li>
-                    <a class="page-scroll" href="#about">What's this?</a>
-                </li>
-                <li>
-                    <a class="page-scroll" href="#about2">How does it work?</a>
-                </li>
-                <li>
-                    <a href="https://github.com/kadikraman/Fireflies">Github</a>
-                </li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
+<nav id="navbar">
+    <a class="brand" href="#top">Firefly Synchronisation</a>
+    <div class="nav-links">
+        <a href="#about">What's this?</a>
+        <a href="#about2">How does it work?</a>
+        <a href="https://github.com/kadikraman/Fireflies">GitHub</a>
     </div>
-    <!-- /.container -->
 </nav>
 
 <!-- Intro Header -->
-<header class="intro">
-    <div class="intro-body">
-        <div id="container">
-            <svg id="fireflies"></svg>
-        </div>
-        <div class="row">
-        <div class="col-lg-4 col-lg-offset-4 col-md-4 col-md-offset-4 col-sm-4 col-sm-offset-4 col-xs-8 col-xs-offset-2" style="position:absolute; z-index: 1000; top:25%;">
-            <a class="settings-button" onclick="toggleFilters()"><i class="fa fa-cogs fa-4x"></i>
+<header class="intro" id="top">
+    <canvas id="fireflies"></canvas>
 
-                <h1>Settings</h1></a>
+    <div class="settings-overlay">
+        <button class="settings-button" id="settingsToggle" aria-expanded="false" aria-controls="settings">
+            <svg class="gear-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.05 7.05 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.63 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.23.4.32.61.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54a7.05 7.05 0 0 0 1.63-.94l2.39.96c.22.1.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+            </svg>
+            <span>Settings</span>
+        </button>
 
-            <div id="settings" style="display: none;">
-                <h4>Number of fireflies [<span data-bind="text: numFireflies"></span>]:</h4> <input type="range"
-                                                                                                    id='inputNumFireflies'
-                                                                                                    min=1 max=2000
-                                                                                                    data-bind="value: numFireflies"><br/>
-                <h4>Speed [<span data-bind="text: speed"></span>]:</h4> <input type="range" id='inputSpeed' min=50
-                                                                               max=1000 data-bind="value: speed"><br/>
-                <h4 class="reload-button" onclick="load()">Reload!</h4>
-                <h4 class="reload-button" onclick="toggleMovement()">Toggle movement</h4>
-            </div>
-        </div>
+        <div id="settings" hidden>
+            <label for="inputNumFireflies">Number of fireflies [<span id="numFirefliesLabel"></span>]</label>
+            <input type="range" id="inputNumFireflies" min="1" max="2000">
+
+            <label for="inputSpeed">Time between steps in ms, lower is faster [<span id="speedLabel"></span>]</label>
+            <input type="range" id="inputSpeed" min="50" max="1000">
+
+            <label class="checkbox-label">
+                <input type="checkbox" id="inputShowState"> Show firefly states
+            </label>
+
+            <button class="reload-button" id="toggleMovement">Movement: off</button>
+            <button class="reload-button" id="reload">Reload!</button>
         </div>
     </div>
 </header>
 
 <!-- About Section -->
-<section id="about" class="container content-section text-center">
-    <div class="row">
-        <div class="col-lg-10 col-lg-offset-1">
-            <h2>What's this?</h2>
+<section id="about" class="content-section">
+    <h2>What's this?</h2>
 
-            <p>This is an example of self-organizing synchronization - how small local changes can produce a cool global
-                effect.</p>
+    <p>This is an example of self-organizing synchronization - how small local changes can produce a cool global
+        effect.</p>
 
-            <p>Try to remember a time you heard a bunch of people clap together - at a concert, play, football match.
-                If you can't remember a time, listen out for it next time. The clapping starts out asynchronous,
-                but quickly falls into a rhythm without anyone trying to do so.
-            </p>
+    <p>Try to remember a time you heard a bunch of people clap together - at a concert, play, football match.
+        If you can't remember a time, listen out for it next time. The clapping starts out asynchronous,
+        but quickly falls into a rhythm without anyone trying to do so.
+    </p>
 
-            <p>This kind of self-organizing behaviour can also be observed in nature: fireflies for instance end up
-                blinking in unison during
-                their mating ritual, which is what inspired the visualisation on this website! :)</p>
-        </div>
-    </div>
+    <p>This kind of self-organizing behaviour can also be observed in nature: fireflies for instance end up
+        blinking in unison during their mating ritual, which is what inspired the visualisation on this website! :)</p>
 </section>
 
-<section id="about2" class="container content-section text-center">
-    <div class="row">
-        <div class="col-lg-10 col-lg-offset-1">
-            <h2>How does it work?</h2>
+<section id="about2" class="content-section">
+    <h2>How does it work?</h2>
 
-            <p>The algorithm itself is actually very simple. Each firefly loops though states 0-9, blinks at 9 and
-                resets back to 0.</p>
+    <p>The algorithm itself is actually very simple. Each firefly loops though states 0-9, blinks at 9 and
+        resets back to 0.</p>
 
-            <p>So how does this effect the other fireflies? Simple, when a firefly blinks, then every other firefly that
-                is at some
-                distance of it (e.g. 100px) will reset to zero at their next time step (and thus be in sync with the
-                firefly that just blinked!).</p>
+    <p>So how does this effect the other fireflies? Simple, when a firefly blinks, then every other firefly that
+        is at some distance of it (e.g. 100px) will reset to zero at their next time step (and thus be in sync with the
+        firefly that just blinked!).</p>
 
-            <p>Now you might think that this could easily lead into an infinite loop and you would be right, which is
-                why there is an extra constraint:
-                the neighboring fireflies are influenced by the blink ONLY if they are themselves in a state 6 or
-                lower.</p>
+    <p>Now you might think that this could easily lead into an infinite loop and you would be right, which is
+        why there is an extra constraint: the neighboring fireflies are influenced by the blink ONLY if they are
+        themselves in a state 6 or lower.</p>
 
-            <p>Still suspicious? Well you shouldn't be. Scroll back up, that's all there is to the algorithm :)</p>
-        </div>
-    </div>
+    <p>Still suspicious? Well you shouldn't be. Scroll back up, that's all there is to the algorithm :)</p>
 </section>
 
 <!-- Footer -->
 <footer>
-    <div class="container">
-        <p class="text-center">By <a href="https://github.com/kadikraman">Kadi Kraman</a>. Reviewed by <a
-                href="https://github.com/MarcelCutts">Marcel Cutts</a>.</p>
-    </div>
+    <p>By <a href="https://github.com/kadikraman">Kadi Kraman</a>. Reviewed by <a
+            href="https://github.com/MarcelCutts">Marcel Cutts</a>.</p>
 </footer>
 
-<!-- jQuery -->
-<script src="bower_components/jquery/dist/jquery.js"></script>
-
-<!-- Bootstrap Core JavaScript -->
-<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-
-<!-- Plugin JavaScript -->
-<script src="bower_components/jquery.easing/js/jquery.easing.min.js"></script>
-
-<!-- Knockout! -->
-<script src="bower_components/knockout/dist/knockout.js"></script>
-
-<!-- Custom Theme JavaScript -->
-<script src="js/grayscale.js"></script>
-
-<!-- Fireflies! -->
-<script type="text/javascript" src="bower_components/d3/d3.js"></script>
-<script type="text/javascript" src="app.js"></script>
+<script src="app.js" defer></script>
 
 </body>
 
