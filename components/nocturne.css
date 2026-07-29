@@ -27,6 +27,7 @@
 
   --shadow-sm: 0 0 0 1px #3f424d;
   --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0, 0, 0, 0.65);
 }
 
 *,
@@ -155,6 +156,19 @@ a:hover {
 
 .seg-opt + .seg-opt {
   border-left: 1px solid var(--color-divider);
+}
+
+/* Match the container's rounding (8px minus the 1px border) so the
+   selected option's inset outline follows the corner instead of being
+   clipped square against it. */
+.seg-opt:first-child {
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 7px;
+}
+
+.seg-opt:last-child {
+  border-top-right-radius: 7px;
+  border-bottom-right-radius: 7px;
 }
 
 .seg-opt:has(input:checked) {
@@ -468,21 +482,225 @@ input[type='range']::-moz-range-thumb {
   color: var(--color-neutral-500);
 }
 
-/* Small screens: stack the rail above the field so the page stays usable. */
-@media (max-width: 760px) {
-  .lab {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    height: 100dvh;
-  }
+/* ── 2a mobile layout: field on top, instruments in a sheet you scroll ── */
 
-  .rail {
-    border-right: 0;
-    border-bottom: 1px solid var(--color-divider);
-    max-height: 55dvh;
-  }
+.mobile {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #0b0c14;
+  overflow: hidden;
+}
 
-  .rail-footer {
-    padding-top: 14px;
-  }
+.m-field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #0e0f19;
+}
+
+.m-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.m-top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: 20px;
+  right: 20px;
+  pointer-events: none;
+}
+
+.m-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--color-neutral-500);
+  text-wrap: pretty;
+}
+
+.m-readout {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.m-readout-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-sync {
+  font-size: 40px;
+}
+
+.m-spark {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-top: 7px;
+}
+
+.m-wheel-wrap {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.m-wheel {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.m-wheel-label {
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+.m-sheet {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  margin-top: -18px;
+  border-radius: 20px 20px 0 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-divider);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: height 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.m-sheet.open {
+  height: 56dvh;
+}
+
+/* the always-visible strip: grabber pill + title; tap to toggle */
+.m-sheet-header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 20px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m-grabber {
+  align-self: center;
+  width: 36px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.m-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m-chev {
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-neutral-500);
+  transition: transform 0.3s ease;
+}
+
+.m-chev.up {
+  transform: rotate(180deg);
+}
+
+.m-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 20px 60px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.m-sheet:not(.open) .m-sheet-body {
+  overflow: hidden;
+}
+
+.m-title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 28px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+/* thumb-sized control rows inside the sheet */
+.control-lg {
+  gap: 1px;
+  padding: 7px 0;
+}
+
+.control-lg .control-name,
+.control-lg .control-value {
+  font-size: 13px;
+}
+
+.control-lg input[type='range'] {
+  height: 44px;
+}
+
+.m-swarm-row {
+  min-height: 52px;
+}
+
+.seg-full {
+  display: flex;
+}
+
+.seg-opt-lg {
+  padding: 12px 18px;
+}
+
+.seg-opt-center {
+  flex: 1;
+  justify-content: center;
+  padding: 13px 0;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 5.6px;
+  min-height: 48px;
+}
+
+.m-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m-footer a {
+  font-size: 12px;
 }

@@ -110,9 +110,12 @@ export class FireflyEngine {
   private raf = 0;
   private ro: ResizeObserver | null = null;
   private io: IntersectionObserver | null = null;
+  private downAt = 0;
+  private downType = 'mouse';
   private onMove: (e: PointerEvent) => void;
   private onLeave: () => void;
-  private onDown: () => void;
+  private onDown: (e: PointerEvent) => void;
+  private onUp: () => void;
 
   constructor(canvas: HTMLCanvasElement, opts: FireflyEngineOptions = {}) {
     this.canvas = canvas;
@@ -135,13 +138,39 @@ export class FireflyEngine {
       this.py = -1;
       this.hover = -1;
     };
-    this.onDown = () => {
-      if (this.hover >= 0) this.forceFlash(this.hover);
-      else if (this.px >= 0) this.forceFlash(this.nearest(this.px, this.py, 1e9));
+    /*
+     * Mouse: hover shows the neighbourhood, click flashes at once.
+     * Touch: a quick tap flashes; touch-and-hold shows the neighbourhood
+     * instead (the finger position feeds the same hover path), and lifting
+     * the finger clears it.
+     */
+    this.onDown = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      this.px = (e.clientX - r.left) * (this.w / r.width);
+      this.py = (e.clientY - r.top) * (this.h / r.height);
+      this.downType = e.pointerType || 'mouse';
+      if (this.downType === 'mouse') {
+        if (this.hover >= 0) this.forceFlash(this.hover);
+        else this.forceFlash(this.nearest(this.px, this.py, 1e9));
+      } else {
+        this.downAt = performance.now();
+        this.hover = this.nearest(this.px, this.py, 26);
+      }
+    };
+    this.onUp = () => {
+      if (this.downType === 'mouse') return;
+      if (performance.now() - this.downAt < 300 && this.px >= 0) {
+        this.forceFlash(this.nearest(this.px, this.py, 1e9));
+      }
+      this.px = -1;
+      this.py = -1;
+      this.hover = -1;
     };
     canvas.addEventListener('pointermove', this.onMove);
     canvas.addEventListener('pointerleave', this.onLeave);
     canvas.addEventListener('pointerdown', this.onDown);
+    canvas.addEventListener('pointerup', this.onUp);
+    canvas.addEventListener('pointercancel', this.onUp);
 
     this.ro = new ResizeObserver(() => this.measure());
     this.ro.observe(canvas);
@@ -619,5 +648,7 @@ export class FireflyEngine {
     this.canvas.removeEventListener('pointermove', this.onMove);
     this.canvas.removeEventListener('pointerleave', this.onLeave);
     this.canvas.removeEventListener('pointerdown', this.onDown);
+    this.canvas.removeEventListener('pointerup', this.onUp);
+    this.canvas.removeEventListener('pointercancel', this.onUp);
   }
 }

@@ -31,7 +31,8 @@ eas deploy
 ## Project layout
 
 - `app/` - Expo Router routes
-- `components/firefly-lab.tsx` - the instrument-rail screen (DOM component)
+- `components/firefly-lab.tsx` - the simulation screen (DOM component); an
+  instrument rail on wide screens, a field-plus-sheet layout on phones
 - `components/nocturne.css` - design tokens and styles
 - `lib/firefly-engine.ts` - the oscillator simulation engine
 - `legacy-static/` - the previous static-site implementation
